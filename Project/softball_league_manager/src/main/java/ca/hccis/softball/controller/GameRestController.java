@@ -1,7 +1,6 @@
 package ca.hccis.softball.controller;
 
 import ca.hccis.softball.model.dto.GameRequest;
-import ca.hccis.softball.model.entity.Game;
 import ca.hccis.softball.service.GameService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
@@ -20,10 +19,11 @@ import java.util.List;
 
 /**
  * TODO SPRINT 4 - REST API
+ * Hyperlink for Swagger UI: http://localhost:8080/swagger-ui/index.html
  */
 @Tag(name = "Games", description = "Operations for managing softball games.")
 @RestController
-@RequestMapping("/apisecure/game")
+@RequestMapping("/api/game")
 public class GameRestController {
     private final GameService service;
 
