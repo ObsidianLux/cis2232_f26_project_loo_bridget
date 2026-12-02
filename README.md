@@ -5,7 +5,7 @@ For future games, it will keep track of which teams will play and on which date.
 
 For past games, it will keep track of which teams played, the date they played, who won and whether it was by forfeit or mercy rule, total scores, and innings with each team's number of runs scored.
 
-Team managers will be able to see each team's overall standing based on the records of each game provided. They will also be able to see which games are upcoming, which ones have been played, and which ones should have been played but were not updated in the app yet.
+Team managers will be able to see each team's overall standing based on the records of each game provided. They will also be able to see which games are upcoming and which ones have been played.
 ## Development Team
 **BA / Business Client:** Richard Baird
 
@@ -30,13 +30,23 @@ Team managers will be able to see each team's overall standing based on the reco
 | roadTeam          | string    | Name of the Road team.                             |
 | date          | string    | The date on which the game is scheduled to be played.                             |
 | wasForfeited         | boolean   | Whether the game was forfeited or not.             |
-| wasMercyWin        | boolean   | Whether or not the winning team won by mercy rule. |
-| homeScore          | string    | The final score for the home team.                             |
-| roadScore         | string    | The final score for the road team.                             |
+| teamAtFault         | string    | Name of the team who forfeited the game, if applicable.                             |
 | innings            | json       | A record of all the innings in the game.                  |
-| played            | int       | Whether the game has been played yet or not.                  |
-## Calculation
-**Winner of a Game**  = The greater of (total runs for the home team) vs. (total runs for the road team)
+## Calculations
+**Winning Team**<br> 
+Calculate for a specific game.<br>
+If forfeited, the winning team is the one that isn't at fault, <br>
+else the team with the greater number of runs across all innings.
+
+**Plus/Minus**<br> 
+Calculated for a specific team.<br>
+If the game was forfeited, the score differential is 7.<br>
+If the game was not forfeited, the score differential is the absolute difference between the final scores of both teams.<br>
+If the team was the winner, a '+' is added to the front of the score differential. If the team was the loser, a '-' is added to the front of the score differential.
+
+**Runs in a Game**<br>
+Calculated for a specific team in a specific game.<br>
+Sum the total number of runs for the given team in the game.
 
 ## Report
 **Standings**
@@ -47,8 +57,8 @@ Upcoming and past games are also displayed with basic information about them. Al
 
 **Team History Report**
 
-Select a team and get a list of all the games that that team played in (excluding scheduled games that have not happened yet).
+Select a team and get a list of all the games that that team played in (excludes scheduled games that have not happened yet).
 
 A chart displays the team's score compared to their opponent's score for each game.
 
-Each game is displayed in a card with the outcome, the opponent, the number of innings, the plus/minus value, and the final scores.
+Each game is displayed in a card with the outcome, the opponent, the number of innings, the plus/minus value (score differential), and the final scores for the game.
