@@ -1,4 +1,4 @@
-package ca.hccis.softball.controller;
+package ca.hccis.softball.rest;
 
 import ca.hccis.softball.model.dto.GameRequest;
 import ca.hccis.softball.service.GameService;

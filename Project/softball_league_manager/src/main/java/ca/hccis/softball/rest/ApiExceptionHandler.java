@@ -1,4 +1,4 @@
-package ca.hccis.softball.controller;
+package ca.hccis.softball.rest;
 
 import jakarta.persistence.EntityNotFoundException;
 import org.springframework.dao.DataAccessException;
