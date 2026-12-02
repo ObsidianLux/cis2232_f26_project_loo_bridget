@@ -7,20 +7,14 @@ For past games, it will keep track of which teams played, the date they played, 
 
 Team managers will be able to see each team's overall standing based on the records of each game provided. They will also be able to see which games are upcoming and which ones have been played.
 ## Development Team
-**BA / Business Client:** Richard Baird
-
-**Developer:** Bridget Loo
-
+**BA / Business Client:** Richard Baird<br>
+**Developer:** Bridget Loo<br>
 **Project Manager / QA:** Shabnam Rohani
 ## Colours
-**Cloud Blue**: #EDF4FA
-
-**Powder Sky**: #CFE3F1
-
-**Calm Ocean**: #8FB6D8
-
-**Dusty Denim**: #5F86A6
-
+**Cloud Blue**: #EDF4FA<br>
+**Powder Sky**: #CFE3F1<br>
+**Calm Ocean**: #8FB6D8<br>
+**Dusty Denim**: #5F86A6<br>
 **Midnight Blue**: #243A5E
 ## Fields
 | Name              | Data Type | Description                                        |
@@ -49,14 +43,12 @@ Calculated for a specific team in a specific game.<br>
 Sum the total number of runs for the given team in the game.
 
 ## Report
-**Standings**
-
+**Standings**<br>
 On the home page, teams are displayed in order of their standings within the league (sorted in descending order). Displays the number of games played, current standing, number of wins and losses, games behind rating, records for wins and losses at home and on the road, and the record of wins and losses for the last 5 games played.
 
 Upcoming and past games are also displayed with basic information about them. All games provide the option to update or delete them.
 
-**Team History Report**
-
+**Team History Report**<br>
 Select a team and get a list of all the games that that team played in (excludes scheduled games that have not happened yet).
 
 A chart displays the team's score compared to their opponent's score for each game.
