@@ -24,9 +24,9 @@ public class SecurityConfig {
                 .csrf(AbstractHttpConfigurer::disable)
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.IF_REQUIRED))
                 .authorizeHttpRequests(auth -> {
-                    // SECURE: Lock down your APIs
+                    // SECURE: Lock down the APIs
                     auth.requestMatchers("/apisecure/**").authenticated();
-                    // PUBLIC: Allow your home page and everything else
+                    // PUBLIC: Allow the home page and everything else
                     auth.anyRequest().permitAll();
                 })
                 // Tells Spring to check for the custom jwtDecoder bean defined below
