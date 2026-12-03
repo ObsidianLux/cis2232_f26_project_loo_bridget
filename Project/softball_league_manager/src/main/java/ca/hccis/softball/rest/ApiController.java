@@ -24,10 +24,10 @@ import java.util.List;
 @Tag(name = "Games", description = "Operations for managing softball games.")
 @RestController
 @RequestMapping("/api/game")
-public class GameRestController {
+public class ApiController {
     private final GameService service;
 
-    public GameRestController(GameService service) {
+    public ApiController(GameService service) {
         this.service = service;
     }
 
