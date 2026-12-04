@@ -33,7 +33,6 @@ Purpose: Index / home page for the Softball League Manager app.
         <section id="schedule">
             <div class="section-header">
                 <h1 th:text="#{index.heading.title.schedule}" class="primary-heading quantico-bold"></h1>
-
                 <a th:href="@{/game/add}" th:text="#{index.button.game.add}" class="button primary"></a>
             </div>
 
@@ -45,17 +44,6 @@ Purpose: Index / home page for the Softball League Manager app.
             </div>
 
             <div class="section-body">
-                <details class="collapsible-section" id="scheduleFilters">
-                    <summary class="collapsible-header">
-                        <h3 th:text="#{common.label.filter}"></h3>
-                        <img class="icon" th:src="@{/images/keyboard_arrow_down.svg}" alt="Keyboard arrow down">
-                    </summary>
-                    <div class="collapsible-content">
-                        <!-- TODO Add filter functionality. -->
-                        <p th:text="#{common.message.unimplemented}"></p>
-                    </div>
-                </details>
-
                 <article class="card-container" id="scheduleUpcomingGames">
                     <!-- Create a card for each upcoming game. -->
                     <!-- /*@thymesVar id="game" type="ca.hccis.softball.model.dto.GameRequest"*/ -->
@@ -63,21 +51,20 @@ Purpose: Index / home page for the Softball League Manager app.
                         <p class="subtitle colspan-2" th:text="#{common.label.home}"></p>
                         <p class="subtitle colspan-2" th:text="#{common.label.road}"></p>
 
-                        <h2 th:text="${game.homeTeamName()}"></h2>
+                        <div class="hint--top hint--rounded" aria-label="The name of the team playing in their home stadium."><h2 th:text="${game.homeTeamName()}"></h2></div>
                         <p class="colspan-2" th:text="#{common.label.versus}"></p>
-                        <h2 th:text="${game.awayTeamName()}"></h2>
+                        <div class="hint--top hint--rounded" aria-label="The name of the team that isn't playing in their home stadium."><h2 th:text="${game.awayTeamName()}"></h2></div>
 
-                        <div class="colspan-4 flex-row">
+                        <div class="colspan-4 flex-row hint--top hint--rounded" aria-label="The date the teams are scheduled to play each other.">
                             <p class="subtitle" th:text="${game.gameDay()}"></p>
-                            <span class="tooltip" tabindex="0" th:if="${game.gameDay().isBefore(session.today)}" th:data-tooltip="#{index.warning.upcoming}">
-                                <img th:src="@{/images/error.svg}" alt="Error">
-                            </span>
                         </div>
 
-                        <a class="button secondary colspan-2" th:href="@{/game/update/{id}(id=${game.id()})}" th:text="#{common.button.edit}"></a>
+                        <div class="colspan-4 flex-row">
+                            <a class="button secondary colspan-2" th:href="@{/game/update/{id}(id=${game.id()})}" th:text="#{common.button.edit}"></a>
 
-                        <!-- Confirm with the user that they want to delete the game before allowing Thymeleaf to redirect to the Controller. -->
-                        <a class="button delete colspan-2" th:href="@{/delete/{id}(id=${game.id()})}" th:text="#{common.button.delete}" onclick="return confirm('Are you sure you want to delete this game?');"></a>
+                            <!-- Confirm with the user that they want to delete the game before allowing Thymeleaf to redirect to the Controller. -->
+                            <a class="button delete colspan-2" th:href="@{/delete/{id}(id=${game.id()})}" th:text="#{common.button.delete}" onclick="return confirm('Are you sure you want to delete this game?');"></a>
+                        </div>
                     </div>
                 </article>
 
@@ -88,30 +75,36 @@ Purpose: Index / home page for the Softball League Manager app.
                         <p class="subtitle row-1 col-1" th:text="#{common.label.home}"></p>
                         <p class="subtitle row-1 col-3" th:text="#{common.label.road}"></p>
 
-                        <h2 class="row-2 col-1" th:text="${game.homeTeamName()}"></h2>
+                        <div class="row-2 col-1 hint--top hint--rounded" aria-label="The name of the team that played in their home stadium."><h2 th:text="${game.homeTeamName()}"></h2></div>
                         <p class="row-2 col-2" th:text="#{common.label.versus}"></p>
-                        <h2 class="row-2 col-3" th:text="${game.awayTeamName()}"></h2>
+                        <div class="row-2 col-3 hint--top hint--rounded" aria-label="The name of the team that didn't play in their home stadium."><h2 th:text="${game.awayTeamName()}"></h2></div>
 
-                        <p class="subtitle row-3 col-1" th:with="isWinner=${game.homeTeamName() == game.winningTeamName()}">
-                            <span th:text="${isWinner ? 'Win' : 'Loss'}"></span>
-                            <span th:if="${isWinner and mercy or !isWinner and forfeited}" th:text="#{common.metric.divider.bullet}"></span>
-                            <span th:if="${isWinner and mercy}" th:text="#{common.label.mercy}"></span>
-                            <span th:if="${!isWinner and forfeited}" th:text="#{common.label.forfeit}"></span>
-                        </p>
-                        <p class="subtitle row-3 col-2 text-nowrap" th:text="${game.gameDay()}"></p>
-                        <p class="subtitle row-3 col-3" th:with="isWinner=${game.awayTeamName() == game.winningTeamName()}">
-                            <span th:text="${isWinner ? 'Win' : 'Loss'}"></span>
-                            <span th:if="${isWinner and mercy or !isWinner and forfeited}" th:text="#{common.metric.divider.bullet}"></span>
-                            <span th:if="${isWinner and mercy}" th:text="#{common.label.mercy}"></span>
-                            <span th:if="${!isWinner and forfeited}" th:text="#{common.label.forfeit}"></span>
-                        </p>
+                        <div class="row-3 col-1 hint--right hint--rounded hint--medium" aria-label="Whether the team won or lost and whether it was because one team forfeited or the game ended early due to the Mercy Rule." th:with="isWinner=${game.homeTeamName() == game.winningTeamName()}">
+                            <p class="subtitle">
+                                <span th:text="${isWinner ? 'Win' : 'Loss'}"></span>
+                                <span th:if="${isWinner and mercy or !isWinner and forfeited}" th:text="#{common.metric.divider.bullet}"></span>
+                                <span th:if="${isWinner and mercy}" th:text="#{common.label.mercy}"></span>
+                                <span th:if="${!isWinner and forfeited}" th:text="#{common.label.forfeit}"></span>
+                            </p>
+                        </div>
+
+                        <div class="row-3 col-2 flex-row hint--top hint--rounded" aria-label="The date the teams played each other."><p class="subtitle text-nowrap" th:text="${game.gameDay()}"></p></div>
+
+                        <div class="row-3 col-3 hint--left hint--rounded hint--medium" aria-label="Whether the team won or lost and whether it was because one team forfeited or the game ended early due to the Mercy Rule." th:with="isWinner=${game.awayTeamName() == game.winningTeamName()}">
+                            <p class="subtitle">
+                                <span th:text="${isWinner ? 'Win' : 'Loss'}"></span>
+                                <span th:if="${isWinner and mercy or !isWinner and forfeited}" th:text="#{common.metric.divider.bullet}"></span>
+                                <span th:if="${isWinner and mercy}" th:text="#{common.label.mercy}"></span>
+                                <span th:if="${!isWinner and forfeited}" th:text="#{common.label.forfeit}"></span>
+                            </p>
+                        </div>
 
                         <div class="flex-table row-4" th:unless="${game.forfeited()}" th:with="innings=${game.innings()}" th:style="|--middle-cols: ${game.innings().size()};|">
                             <!-- First / Row Header Column -->
                             <div>
-                                <p class="table-header" th:text="#{index.table.head.inning}"></p>
-                                <p class="table-header" th:text="#{index.table.head.home}"></p>
-                                <p class="table-header" th:text="#{index.table.head.road}"></p>
+                                <div class="hint--rounded hint--right" aria-label="A specific inning in the game."><p class="table-header" th:text="#{index.table.head.inning}"></p></div>
+                                <div class="hint--rounded hint--right" aria-label="The number of runs scored by the home team in an inning."><p class="table-header" th:text="#{index.table.head.home}"></p></div>
+                                <div class="hint--rounded hint--right" aria-label="The number of runs scored by the away team in an inning."><p class="table-header" th:text="#{index.table.head.road}"></p></div>
                             </div>
 
                             <!-- Repeatable Column for Innings -->
@@ -123,15 +116,17 @@ Purpose: Index / home page for the Softball League Manager app.
 
                             <!-- Last / Totals Column -->
                             <div>
-                                <p class="table-header" th:text="#{index.table.head.total}"></p>
+                                <div class="hint--rounded hint--left" aria-label="The total number of runs scored across all innings by each team."><p class="table-header" th:text="#{index.table.head.total}"></p></div>
                                 <p class="table-header" th:text="${game.homeRuns()}"></p>
                                 <p class="table-header" th:text="${game.awayRuns()}"></p>
                             </div>
                         </div>
 
-                        <a class="button secondary row-5 col-1 align-right" th:href="@{/game/update/{id}(id=${game.id()})}" th:text="#{common.button.edit}"></a>
-                        <!-- Confirm with the user that they want to delete the game before allowing Thymeleaf to redirect to the Controller. -->
-                        <a class="button delete row-5 col-3 align-left" th:href="@{/delete/{id}(id=${game.id()})}" th:text="#{common.button.delete}" onclick="return confirm('Are you sure you want to delete this game?');"></a>
+                        <div class="colspan-4 flex-row">
+                            <a class="button secondary row-5 col-1 align-right" th:href="@{/game/update/{id}(id=${game.id()})}" th:text="#{common.button.edit}"></a>
+                            <!-- Confirm with the user that they want to delete the game before allowing Thymeleaf to redirect to the Controller. -->
+                            <a class="button delete row-5 col-3 align-left" th:href="@{/delete/{id}(id=${game.id()})}" th:text="#{common.button.delete}" onclick="return confirm('Are you sure you want to delete this game?');"></a>
+                        </div>
                     </div>
                 </article>
             </div>
@@ -141,20 +136,7 @@ Purpose: Index / home page for the Softball League Manager app.
             <h1 th:text="#{index.heading.title.standings}" class="primary-heading quantico-bold"></h1>
             <hr>
 
-            <!-- TODO: Tooltips -->
-
             <div class="section-body">
-                <details class="collapsible-section" id="standingSort">
-                    <summary class="collapsible-header">
-                        <h3 th:text="#{common.label.sort}"></h3>
-                        <img class="icon" th:src="@{/images/keyboard_arrow_down.svg}" alt="Keyboard arrow down">
-                    </summary>
-                    <div class="collapsible-content">
-                        <!-- TODO Add sort functionality. -->
-                        <p th:text="#{common.message.unimplemented}"></p>
-                    </div>
-                </details>
-
                 <article class="card-container" id="standings">
                     <!--
                     'teams' refers to an attribute that was added to the model by the Controller that mapped to this page.
@@ -162,69 +144,90 @@ Purpose: Index / home page for the Softball League Manager app.
                     -->
                     <!-- /*@thymesVar id="team" type="ca.hccis.softball.model.domain.Team"*/ -->
                     <div class="card-wide standing" th:each="team, iterStat : ${teams}" th:with="rank=${iterStat.index + 1}">
-                        <p class="row-1 col-1 subtitle" th:text="|#{common.label.hash}${rank}|"></p>
+                        <div class="row-1 col-1 hint--right hint-rounded" aria-label="The team's rank among all teams in the league."><p class="subtitle" th:text="|#{common.label.hash}${rank}|"></p></div>
 
-                        <p class="row-1 col-2 pct" th:text="${team.getWinPercentageString()}"></p>
+                        <div class="row-1 col-2 hint--right hint-rounded" aria-label="The team's win percentage."><p class="pct" th:text="${team.getWinPercentageString()}"></p></div>
                         <h3 class="row-1 colgroup quantico-bold font-secondary-colour" th:text="${team.getTeamName()}"></h3>
 
                         <!-- Links to the Team History Report and passes the team name as a parameter to generate the report without having to select the team first. -->
-                        <a class="button row-1 col-10" th:href="@{/reports/history/view(teamName=${team.getTeamName()})}">
-                            <!--                                <img th:src="@{/images/history.svg}" alt="History icon.">-->
-                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px" width="24px" fill="#e3e3e3"><path d="M12,21q-3.45,0-6.01-2.29Q3.43,16.43 3.05,13H5.1q0.35,2.6 2.31,4.3T12,19q2.93,0 4.96-2.04Q19,14.93 19,12q0-2.93-2.04-4.96T12,5Q10.28,5 8.78,5.8T6.25,8H9v2H3V4H5V6.35q1.28-1.6 3.11-2.47T12,3q1.88,0 3.51,0.71t2.85,1.93t1.93,2.85T21,12t-0.71,3.51t-1.93,2.85t-2.85,1.93T12,21Zm2.8-4.8L11,12.4V7h2v4.6l3.2,3.2l-1.4,1.4Z"/></svg>
-                        </a>
+                        <div class="row-1 col-10 hint--rounded hint--left" aria-label="Check out the team's history report.">
+                            <a class="button" th:href="@{/reports/history/view(teamName=${team.getTeamName()})}">
+                                <!--                                <img th:src="@{/images/history.svg}" alt="History icon.">-->
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px" width="24px" fill="#e3e3e3"><path d="M12,21q-3.45,0-6.01-2.29Q3.43,16.43 3.05,13H5.1q0.35,2.6 2.31,4.3T12,19q2.93,0 4.96-2.04Q19,14.93 19,12q0-2.93-2.04-4.96T12,5Q10.28,5 8.78,5.8T6.25,8H9v2H3V4H5V6.35q1.28-1.6 3.11-2.47T12,3q1.88,0 3.51,0.71t2.85,1.93t1.93,2.85T21,12t-0.71,3.51t-1.93,2.85t-2.85,1.93T12,21Zm2.8-4.8L11,12.4V7h2v4.6l3.2,3.2l-1.4,1.4Z"/></svg>
+                            </a>
+                        </div>
 
                         <!-- The card has 7 'metrics' that I created with inspiration from Streamlit's native metric component. -->
-                        <div class="metric row-2 col-3">
-                            <p class="metric-label" th:text="#{common.metric.game}"></p>
-                            <p class="metric-value" th:text="${team.getNumberOfGamesPlayed()}"></p>
+                        <div class="hint--rounded hint--top row-2 col-3" aria-label="Total number of games played.">
+                            <div class="metric">
+                                <p class="metric-label" th:text="#{common.metric.game}"></p>
+                                <p class="metric-value" th:text="${team.getNumberOfGamesPlayed()}"></p>
+                            </div>
                         </div>
 
-                        <div class="metric row-2 col-4">
-                            <!-- The total number of games won by this team -->
-                            <p class="metric-label font-win" th:text="#{common.metric.win}"></p>
-                            <p class="metric-value" th:text="${team.getWins()}"></p>
+                        <div class="hint--rounded hint--top row-2 col-4" aria-label="Total number of games won.">
+                            <div class="metric">
+                                <!-- The total number of games won by this team -->
+                                <p class="metric-label font-win" th:text="#{common.metric.win}"></p>
+                                <p class="metric-value" th:text="${team.getWins()}"></p>
+                            </div>
                         </div>
 
-                        <div class="metric row-2 col-5">
-                            <!-- The total number of games won by this team -->
-                            <p class="metric-label font-loss" th:text="#{common.metric.loss}"></p>
-                            <p class="metric-value" th:text="${team.getLosses()}"></p>
+
+                        <div class="hint--rounded hint--top row-2 col-5" aria-label="Total number of games lost.">
+                            <div class="metric">
+                                <!-- The total number of games won by this team -->
+                                <p class="metric-label font-loss" th:text="#{common.metric.loss}"></p>
+                                <p class="metric-value" th:text="${team.getLosses()}"></p>
+                            </div>
                         </div>
 
-                        <div class="metric row-2 col-6">
-                            <!-- The Games Behind value for this team -->
-                            <p class="metric-label" th:text="#{common.metric.gb}"></p>
-                            <p class="metric-value" th:text="${team.getGamesBehind() == 0 ? '-' : team.getGamesBehind()}"></p>
+
+                        <div class="hint--rounded hint--top row-2 col-6" aria-label="Games Behind">
+                            <div class="metric">
+                                <!-- The Games Behind value for this team -->
+                                <p class="metric-label" th:text="#{common.metric.gb}"></p>
+                                <p class="metric-value" th:text="${team.getGamesBehind() == 0 ? '-' : team.getGamesBehind()}"></p>
+                            </div>
                         </div>
 
-                        <div class="metric row-2 col-7">
-                            <!-- The Home Stadium win-loss record for this team -->
-                            <p class="metric-label" th:text="#{common.metric.home}"></p>
-                            <p class="metric-group" th:with="record=${team.getHomeRecord()}">
-                                <span class="metric-value" th:text="${record.wins()}"></span>
-                                <span class="metric-divider" th:text="#{common.metric.divider.bullet}"></span>
-                                <span class="metric-value" th:text="${record.losses()}"></span>
-                            </p>
+
+                        <div class="hint--rounded hint--top row-2 col-7" aria-label="Ratio of games won to games lost in the team's home stadium.">
+                            <div class="metric">
+                                <!-- The Home Stadium win-loss record for this team -->
+                                <p class="metric-label" th:text="#{common.metric.home}"></p>
+                                <p class="metric-group" th:with="record=${team.getHomeRecord()}">
+                                    <span class="metric-value" th:text="${record.wins()}"></span>
+                                    <span class="metric-divider" th:text="#{common.metric.divider.bullet}"></span>
+                                    <span class="metric-value" th:text="${record.losses()}"></span>
+                                </p>
+                            </div>
                         </div>
 
-                        <div class="metric row-2 col-8">
-                            <!-- The Road Stadium win-loss record for this team -->
-                            <p class="metric-label" th:text="#{common.metric.road}"></p>
-                            <p class="metric-group" th:with="record=${team.getRoadRecord()}">
-                                <span class="metric-value" th:text="${record.wins()}"></span>
-                                <span class="metric-divider" th:text="#{common.metric.divider.bullet}"></span>
-                                <span class="metric-value" th:text="${record.losses()}"></span>
-                            </p>
+
+                        <div class="hint--rounded hint--top row-2 col-8" aria-label="Ratio of games won to games lost in an away stadium.">
+                            <div class="metric">
+                                <!-- The Road Stadium win-loss record for this team -->
+                                <p class="metric-label" th:text="#{common.metric.road}"></p>
+                                <p class="metric-group" th:with="record=${team.getRoadRecord()}">
+                                    <span class="metric-value" th:text="${record.wins()}"></span>
+                                    <span class="metric-divider" th:text="#{common.metric.divider.bullet}"></span>
+                                    <span class="metric-value" th:text="${record.losses()}"></span>
+                                </p>
+                            </div>
                         </div>
 
-                        <div class="metric row-2 col-9">
-                            <!-- The win-loss record for the last 5 games played by this team -->
-                            <p class="metric-label" th:text="#{common.metric.l5}"></p>
-                            <p class="metric-group" th:with="record=${team.getL5()}">
-                                <span class="metric-value" th:text="${record.gamesWon()}"></span>
-                                <span class="metric-divider" th:text="#{common.metric.divider.bullet}"></span>
-                                <span class="metric-value" th:text="${record.gamesLost()}"></span>
-                            </p>
+
+                        <div class="hint--rounded hint--top row-2 col-9" aria-label="Ratio of games won to games lost in the last 5 played games.">
+                            <div class="metric">
+                                <!-- The win-loss record for the last 5 games played by this team -->
+                                <p class="metric-label" th:text="#{common.metric.l5}"></p>
+                                <p class="metric-group" th:with="record=${team.getL5()}">
+                                    <span class="metric-value" th:text="${record.gamesWon()}"></span>
+                                    <span class="metric-divider" th:text="#{common.metric.divider.bullet}"></span>
+                                    <span class="metric-value" th:text="${record.gamesLost()}"></span>
+                                </p>
+                            </div>
                         </div>
                     </div>
                 </article>
