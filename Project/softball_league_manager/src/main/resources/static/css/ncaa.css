@@ -1,0 +1,38 @@
+main {
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-rows: min-content 1fr;
+    gap: 10px;
+
+    > div {
+        border-radius: 10px;
+
+        &:has(form) {
+            background-color: white;
+            padding: 10px;
+
+            form > div {
+                display: flex;
+                flex-flow: row nowrap;
+                gap: var(--gap-medium);
+                align-items: center;
+            }
+        }
+
+        #outerTableContainer {
+            overflow: hidden;
+        }
+
+        #innerTableContainer {
+            overflow-y: auto;
+
+            table {
+                border-radius: 0;
+            }
+        }
+    }
+}
+
+.mt-s {
+    margin-top: var(--gap-small);
+}
