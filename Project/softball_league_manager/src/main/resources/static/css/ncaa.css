@@ -1,7 +1,7 @@
 main {
     display: grid;
     grid-template-columns: 1fr;
-    grid-template-rows: min-content 1fr;
+    grid-template-rows: min-content minmax(0, 1fr);
     gap: 10px;
 
     > div {
@@ -25,6 +25,7 @@ main {
 
         #innerTableContainer {
             overflow-y: auto;
+            scrollbar-gutter: stable;
 
             table {
                 border-radius: 0;

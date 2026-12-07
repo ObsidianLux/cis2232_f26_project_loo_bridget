@@ -12,16 +12,16 @@
 <header th:replace="~{fragments/nav :: navMenu('ncaa')}"></header>
 <main>
     <div>
-        <h1>NCAA Football Standings</h1>
+        <h1 th:text="#{ncaa.heading}"></h1>
         <form th:action="@{/ncaa/submit}" method="post" th:object="${NCAA}">
-            <p class="subtitle mt-s">Select a conference to see school standings for the FBS Division.</p>
+            <p th:text="#{ncaa.subtitle}" class="subtitle mt-s"></p>
 
             <div class="mt-s">
-                <label for="selectConference">Conference:</label>
+                <label th:text="#{ncaa.select.label}" for="selectConference"></label>
                 <select id="selectConference" th:field="*{selectedConference}">
                     <option th:each="conference : *{conferences}" th:value="${conference}" th:text="${conference}"></option>
                 </select>
-                <input type="submit" value="Submit">
+                <input type="submit" th:value="#{common.button.submit}">
             </div>
         </form>
     </div>
@@ -32,26 +32,26 @@
                 <thead>
                 <tr>
                     <th></th>
-                    <th scope="colgroup" colspan="2">Conference</th>
-                    <th scope="colgroup" colspan="7">Overall</th>
+                    <th th:text="#{ncaa.table.conference}" scope="colgroup" colspan="2"></th>
+                    <th th:text="#{ncaa.table.overall}" scope="colgroup" colspan="7"></th>
                 </tr>
                 <tr>
-                    <th scope="col">School</th>
-                    <th scope="col">W</th>
-                    <th scope="col">L</th>
-                    <th scope="col">W</th>
-                    <th scope="col">L</th>
-                    <th scope="col">PF</th>
-                    <th scope="col">PA</th>
-                    <th scope="col">Home</th>
-                    <th scope="col">Away</th>
-                    <th scope="col">Streak</th>
+                    <th th:text="#{ncaa.table.school}" scope="col"></th>
+                    <th th:text="#{ncaa.table.win}" scope="col"></th>
+                    <th th:text="#{ncaa.table.loss}" scope="col"></th>
+                    <th th:text="#{ncaa.table.win}" scope="col"></th>
+                    <th th:text="#{ncaa.table.loss}" scope="col"></th>
+                    <th th:text="#{ncaa.table.pf}" scope="col"></th>
+                    <th th:text="#{ncaa.table.pa}" scope="col"></th>
+                    <th th:text="#{common.label.home}" scope="col"></th>
+                    <th th:text="#{common.label.road}" scope="col"></th>
+                    <th th:text="#{ncaa.table.streak}" scope="col"></th>
                 </tr>
                 </thead>
                 <tbody>
                 <!-- /*@thymesVar id="school" type="ca.hccis.softball.model.domain.School"*/ -->
                 <tr th:each="school : ${schools}">
-                    <th scope="row" th:text="${school.name()}"></th>
+                    <td th:text="${school.name()}"></td>
                     <td th:text="${school.conferenceW()}"></td>
                     <td th:text="${school.conferenceL()}"></td>
                     <td th:text="${school.overallW()}"></td>
