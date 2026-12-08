@@ -242,41 +242,9 @@ main {
                         width: 100%;
                         grid-template-columns: auto repeat(var(--middle-cols, 1), minmax(max-content, 1fr)) auto;
 
-                        /*table-layout: fixed;*/
-                        /*width: max-content;*/
-                        /*min-width: 100%;*/
-                        /*border-collapse: separate;*/
-                        /*border-spacing: 0;*/
-
-                        /*tbody {*/
-                        /*    overflow-x: auto;*/
-                        /*}*/
-
                         thead, tbody, tr {
                             display: contents;
                         }
-
-                        /*.fit {*/
-                        /*    width: max-content;*/
-                        /*    min-width: max-content;*/
-                        /*    white-space: nowrap;*/
-                        /*}*/
-
-                        /*:not(.fit) {*/
-                        /*    width: 100%;*/
-                        /*}*/
-
-                        /*tr th {*/
-                        /*    position: sticky;*/
-                        /*    left: 0;*/
-                        /*    z-index: 2;*/
-                        /*}*/
-
-                        /*tr .total {*/
-                        /*    position: sticky;*/
-                        /*    right: 0;*/
-                        /*    z-index: 2;*/
-                        /*}*/
                     }
 
                     .col-1 {
@@ -399,47 +367,47 @@ main {
         }
     }
 
-    .tooltip {
-        position: relative;
-        display: block;
+    /*.tooltip {*/
+    /*    position: relative;*/
+    /*    display: block;*/
 
-        /* Stops the inline-block adding extra height around the icon */
-        line-height: 0;
+    /*    !* Stops the inline-block adding extra height around the icon *!*/
+    /*    line-height: 0;*/
 
-        &:hover {
-            cursor: help;
-        }
+    /*    &:hover {*/
+    /*        cursor: help;*/
+    /*    }*/
 
-        &::after {
-            content: attr(data-tooltip);
-            position: absolute;
-            top: calc(100% + 8px);
-            left: 50%;
-            transform: translateX(-50%);
-            z-index: 10;
+    /*    &::after {*/
+    /*        content: attr(data-tooltip);*/
+    /*        position: absolute;*/
+    /*        top: calc(100% + 8px);*/
+    /*        left: 50%;*/
+    /*        transform: translateX(-50%);*/
+    /*        z-index: 10;*/
 
-            width: max-content;
-            max-width: 200px;
-            white-space: normal;
-            line-height: 1.3;
+    /*        width: max-content;*/
+    /*        max-width: 200px;*/
+    /*        white-space: normal;*/
+    /*        line-height: 1.3;*/
 
-            background: #111;
-            color: #fff;
-            padding: 5px 10px;
-            border-radius: 4px;
-            font-size: 12px;
+    /*        background: #111;*/
+    /*        color: #fff;*/
+    /*        padding: 5px 10px;*/
+    /*        border-radius: 4px;*/
+    /*        font-size: 12px;*/
 
-            /* Hidden by default */
-            opacity: 0;
-            pointer-events: none;
-            transition: opacity 0.2s ease;
-        }
+    /*        !* Hidden by default *!*/
+    /*        opacity: 0;*/
+    /*        pointer-events: none;*/
+    /*        transition: opacity 0.2s ease;*/
+    /*    }*/
 
-        &:hover::after,
-        &:focus-visible::after {
-            opacity: 1;
-        }
-    }
+    /*    &:hover::after,*/
+    /*    &:focus-visible::after {*/
+    /*        opacity: 1;*/
+    /*    }*/
+    /*}*/
 }
 
 @media (max-width: 1086px) {
