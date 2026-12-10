@@ -19,6 +19,24 @@ Purpose: Index / home page for the Softball League Manager app.
     <title th:text="#{application.name}"></title>
     <link rel="stylesheet" th:href="@{/css/index.css}">
     <script th:src="@{/js/index.js}" type="text/javascript" defer></script>
+
+    <!-- Display success message if update or delete was successful. -->
+    <script th:if="${successMessage != null}" th:inline="javascript">
+        document.addEventListener("DOMContentLoaded", function() {
+            const message = /*[[${successMessage}]]*/ 'Operation successful!';
+
+            Toastify({
+                text: message,
+                duration: 4000,
+                close: true,
+                gravity: "top",
+                position: "right",
+                style: {
+                    background: "linear-gradient(to right, #00b09b, #96c93d)"
+                }
+            }).showToast();
+        });
+    </script>
 </head>
 
 <body>
@@ -33,7 +51,6 @@ Purpose: Index / home page for the Softball League Manager app.
         <section id="schedule">
             <div class="section-header">
                 <h1 th:text="#{index.heading.title.schedule}" class="quantico-bold"></h1>
-<!--                <a th:href="@{/game/add}" th:text="#{index.button.game.add}" class="button primary"></a>-->
             </div>
 
             <hr>
@@ -160,7 +177,6 @@ Purpose: Index / home page for the Softball League Manager app.
                         <!-- Links to the Team History Report and passes the team name as a parameter to generate the report without having to select the team first. -->
                         <div class="row-1 col-10 hint--rounded hint--left" aria-label="Check out the team's history report.">
                             <a class="button" th:href="@{/reports/history/view(teamName=${team.getTeamName()})}">
-                                <!--                                <img th:src="@{/images/history.svg}" alt="History icon.">-->
                                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px" width="24px" fill="#e3e3e3"><path d="M12,21q-3.45,0-6.01-2.29Q3.43,16.43 3.05,13H5.1q0.35,2.6 2.31,4.3T12,19q2.93,0 4.96-2.04Q19,14.93 19,12q0-2.93-2.04-4.96T12,5Q10.28,5 8.78,5.8T6.25,8H9v2H3V4H5V6.35q1.28-1.6 3.11-2.47T12,3q1.88,0 3.51,0.71t2.85,1.93t1.93,2.85T21,12t-0.71,3.51t-1.93,2.85t-2.85,1.93T12,21Zm2.8-4.8L11,12.4V7h2v4.6l3.2,3.2l-1.4,1.4Z"/></svg>
                             </a>
                         </div>
@@ -215,7 +231,7 @@ Purpose: Index / home page for the Softball League Manager app.
 
                         <div class="hint--rounded hint--top row-2 col-8" aria-label="Ratio of games won to games lost in an away stadium.">
                             <div class="metric">
-                                <!-- The Road Stadium win-loss record for this team -->
+                                <!-- The Away Stadium win-loss record for this team -->
                                 <p class="metric-label" th:text="#{common.metric.road}"></p>
                                 <p class="metric-group" th:with="record=${team.getRoadRecord()}">
                                     <span class="metric-value" th:text="${record.wins()}"></span>
@@ -226,7 +242,7 @@ Purpose: Index / home page for the Softball League Manager app.
                         </div>
 
 
-                        <div class="hint--rounded hint--top row-2 col-9" aria-label="Ratio of games won to games lost in the last 5 played games.">
+                        <div class="hint--rounded hint--left row-2 col-9" aria-label="Ratio of games won to games lost in the last 5 played games.">
                             <div class="metric">
                                 <!-- The win-loss record for the last 5 games played by this team -->
                                 <p class="metric-label" th:text="#{common.metric.l5}"></p>

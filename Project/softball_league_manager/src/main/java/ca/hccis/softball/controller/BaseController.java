@@ -1,6 +1,7 @@
 package ca.hccis.softball.controller;
 
 import ca.hccis.softball.model.bo.GameBO;
+import ca.hccis.softball.model.dto.GameRequest;
 import ca.hccis.softball.service.GameService;
 import jakarta.servlet.http.HttpSession;
 
@@ -10,6 +11,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import java.time.LocalDate;
 
@@ -67,12 +69,23 @@ public class BaseController {
      * @since 20261028
      */
     @RequestMapping("/delete/{id}")
-    public String delete(@PathVariable int id) {
+    public String delete(RedirectAttributes redirectAttributes, @PathVariable int id) {
         logger.info("Running the BaseController delete() method.");
         logger.debug("ID of game to delete: {}", id);
 
-        // Try to delete the record.
-        service.deleteGame(id);
+        // Make sure the game exists.
+        if (service.existsById(id)) {
+            // Get the game using the ID.
+            GameRequest game = service.getGameById(id);
+
+            // Try to delete the record.
+            boolean wasDeleted = service.deleteGame(id);
+
+            if (wasDeleted) {
+                // Add a message to the model to tell the user that their game was deleted from the database. Use redirect attributes so that the message isn't lost on redirect.
+                redirectAttributes.addFlashAttribute("successMessage", "%s vs. %s game deleted successfully.".formatted(game.homeTeamName(), game.awayTeamName()));
+            }
+        }
 
         return "redirect:/";
     }

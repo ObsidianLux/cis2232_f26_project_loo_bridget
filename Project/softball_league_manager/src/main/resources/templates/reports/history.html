@@ -45,8 +45,6 @@ Purpose: Sprint 2 - Report Functionality. Displays a report to the user about th
             </form>
         </section>
 
-        <!-- TODO Display the currently loaded team's name somewhere -->
-
         <section class="vertical" th:with="hasPlayedGames=${hasTeam and team.getNumberOfGamesPlayed() > 0}">
             <!-- Team Metrics -->
             <!-- All metrics default to a value of 0 if team is null. -->
@@ -74,7 +72,6 @@ Purpose: Sprint 2 - Report Functionality. Displays a report to the user about th
 
             <!-- Container for rendering the chart. -->
             <div class="chart-container">
-                <!-- TODO Make the tooltips in the chart more sensible. -->
                 <canvas th:if="${hasPlayedGames}" id="historyChart"></canvas>
                 <p th:unless="${hasPlayedGames}" th:text="${message}" class="total-center"></p>
             </div>
@@ -211,8 +208,6 @@ Purpose: Sprint 2 - Report Functionality. Displays a report to the user about th
                             <span class="metric-value" th:text="${reportHistory.getOpponentTeamName(game.homeTeamName(), game.awayTeamName())}"></span>
                         </p>
                     </div>
-
-                    <!-- TODO Tooltips -->
 
                     <!-- Display the game metrics, including number of innings, score differential, the opponent team's name, and the final scores. -->
                     <div class="card-body-game">

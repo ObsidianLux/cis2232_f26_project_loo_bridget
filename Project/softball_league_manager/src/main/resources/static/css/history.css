@@ -190,7 +190,6 @@ main {
 /*region FORM STYLING*/
 
 form {
-    /*background-color: white;*/
     border-radius: 10px;
 
     /* All child elements in a form are displayed vertically and are aligned to the middle of the form horizontally. */

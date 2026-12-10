@@ -11,26 +11,10 @@ const addInningButton = document.getElementById('btnAddInning');
 const totalHomeRunsElement = document.getElementById('totalHomeRuns');
 const totalAwayRunsElement = document.getElementById('totalAwayRuns');
 
-function updateTeamAtFaultSelect() {
-    teamAtFaultSelect.innerHTML = "";
-
-    const fragment = document.createDocumentFragment();
-
-    // Add a blank option.
-    fragment.appendChild(new Option("", ""));
-
-    const teamNames = [homeTeamInput.value.trim(), awayTeamInput.value.trim()];
-
-    if (teamNames[0] === teamNames[1]) teamNames.pop()
-
-    teamNames.forEach(option => {
-        fragment.appendChild(new Option(option, option));
-    });
-
-    teamAtFaultSelect.appendChild(fragment);
-}
-
 /* EVENT LISTENERS */
+
+// List for page load in case it's an update call and the total scores need to be calculated.
+document.addEventListener('DOMContentLoaded', updateInnings);
 
 homeTeamInput.addEventListener('change', updateTeamAtFaultSelect);
 awayTeamInput.addEventListener('change', updateTeamAtFaultSelect);
@@ -47,25 +31,6 @@ forfeitSwitch.addEventListener('change', (event) => {
         setForfeitState(true);
     }
 });
-
-function setInningsState(disabled) {
-    const inningInputs = inningsContainerInner.querySelectorAll('.inning-row input[type="number"]');
-    const buttons = inningsContainerInner.querySelectorAll('.remove-button');
-
-    inningInputs.forEach(input => {
-        input.disabled = disabled;
-    });
-
-    buttons.forEach(button => button.disabled = disabled);
-
-    addInningButton.disabled = disabled;
-}
-
-function setForfeitState(disabled) {
-    // If unchecked, disable and clear team at fault select and enable innings.
-    teamAtFaultSelect.disabled = disabled;
-    if (!disabled && teamAtFaultSelect.children.length === 0) updateTeamAtFaultSelect();
-}
 
 // Listen for a click to add a new inning row.
 addInningButton.addEventListener('click', () => {
@@ -131,4 +96,42 @@ function updateInnings() {
 
     // Update the elements with total scores.
     updateTotalScores();
+}
+
+function setInningsState(disabled) {
+    const inningInputs = inningsContainerInner.querySelectorAll('.inning-row input[type="number"]');
+    const buttons = inningsContainerInner.querySelectorAll('.remove-button');
+
+    inningInputs.forEach(input => {
+        input.disabled = disabled;
+    });
+
+    buttons.forEach(button => button.disabled = disabled);
+
+    addInningButton.disabled = disabled;
+}
+
+function setForfeitState(disabled) {
+    // If unchecked, disable and clear team at fault select and enable innings.
+    teamAtFaultSelect.disabled = disabled;
+    if (!disabled && teamAtFaultSelect.children.length === 0) updateTeamAtFaultSelect();
+}
+
+function updateTeamAtFaultSelect() {
+    teamAtFaultSelect.innerHTML = "";
+
+    const fragment = document.createDocumentFragment();
+
+    // Add a blank option.
+    fragment.appendChild(new Option("", ""));
+
+    const teamNames = [homeTeamInput.value.trim(), awayTeamInput.value.trim()];
+
+    if (teamNames[0] === teamNames[1]) teamNames.pop()
+
+    teamNames.forEach(option => {
+        fragment.appendChild(new Option(option, option));
+    });
+
+    teamAtFaultSelect.appendChild(fragment);
 }
