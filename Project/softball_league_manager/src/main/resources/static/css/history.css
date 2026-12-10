@@ -203,6 +203,10 @@ form {
 
     width: min-content;
     margin-left: auto;
+
+    select {
+        width: 250px;
+    }
 }
 
 /*endregion*/

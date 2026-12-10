@@ -142,6 +142,12 @@ footer {
 .subtitle {
     font-size: small;
     font-style: italic;
+
+    &.flex-row {
+        display: flex;
+        flex-flow: row nowrap;
+        gap: var(--gap-small);
+    }
 }
 
 .font-secondary-colour {

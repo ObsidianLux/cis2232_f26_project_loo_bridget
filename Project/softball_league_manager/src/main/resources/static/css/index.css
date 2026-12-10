@@ -114,6 +114,7 @@ main {
                         border-radius: 5px;
                         background-color: var(--cloud-blue);
                         border: none;
+                        width: min-content;
                     }
 
                     .col-1 {
@@ -191,7 +192,7 @@ main {
                     grid-template: repeat(6, min-content) / 1fr min-content min-content 1fr;
                     gap: var(--gap-medium);
 
-                    * {
+                    > * {
                         margin: 0 auto;
                         text-align: center;
                     }
@@ -414,5 +415,23 @@ main {
     main {
         grid-template-columns: 1fr;
         grid-template-rows: 1fr 1fr;
+    }
+}
+
+.w-100 {
+    width: 100%;
+}
+
+.w-min {
+    width: min-content;
+}
+
+.justify-center {
+    justify-content: center;
+
+    > * {
+        margin: 0;
+        flex-grow: 0;
+        flex-shrink: 1;
     }
 }
