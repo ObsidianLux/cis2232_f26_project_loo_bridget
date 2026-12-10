@@ -114,6 +114,7 @@ main {
                         border-radius: 5px;
                         background-color: var(--cloud-blue);
                         border: none;
+                        width: min-content;
                     }
 
                     .col-1 {
@@ -191,7 +192,7 @@ main {
                     grid-template: repeat(6, min-content) / 1fr min-content min-content 1fr;
                     gap: var(--gap-medium);
 
-                    * {
+                    > * {
                         margin: 0 auto;
                         text-align: center;
                     }
@@ -242,41 +243,9 @@ main {
                         width: 100%;
                         grid-template-columns: auto repeat(var(--middle-cols, 1), minmax(max-content, 1fr)) auto;
 
-                        /*table-layout: fixed;*/
-                        /*width: max-content;*/
-                        /*min-width: 100%;*/
-                        /*border-collapse: separate;*/
-                        /*border-spacing: 0;*/
-
-                        /*tbody {*/
-                        /*    overflow-x: auto;*/
-                        /*}*/
-
                         thead, tbody, tr {
                             display: contents;
                         }
-
-                        /*.fit {*/
-                        /*    width: max-content;*/
-                        /*    min-width: max-content;*/
-                        /*    white-space: nowrap;*/
-                        /*}*/
-
-                        /*:not(.fit) {*/
-                        /*    width: 100%;*/
-                        /*}*/
-
-                        /*tr th {*/
-                        /*    position: sticky;*/
-                        /*    left: 0;*/
-                        /*    z-index: 2;*/
-                        /*}*/
-
-                        /*tr .total {*/
-                        /*    position: sticky;*/
-                        /*    right: 0;*/
-                        /*    z-index: 2;*/
-                        /*}*/
                     }
 
                     .col-1 {
@@ -398,46 +367,29 @@ main {
             }
         }
     }
+}
 
-    .tooltip {
-        position: relative;
-        display: block;
+@media (max-width: 1086px) {
+    main {
+        grid-template-columns: 1fr;
+        grid-template-rows: 1fr 1fr;
+    }
+}
 
-        /* Stops the inline-block adding extra height around the icon */
-        line-height: 0;
+.w-100 {
+    width: 100%;
+}
 
-        &:hover {
-            cursor: help;
-        }
+.w-min {
+    width: min-content;
+}
 
-        &::after {
-            content: attr(data-tooltip);
-            position: absolute;
-            top: calc(100% + 8px);
-            left: 50%;
-            transform: translateX(-50%);
-            z-index: 10;
+.justify-center {
+    justify-content: center;
 
-            width: max-content;
-            max-width: 200px;
-            white-space: normal;
-            line-height: 1.3;
-
-            background: #111;
-            color: #fff;
-            padding: 5px 10px;
-            border-radius: 4px;
-            font-size: 12px;
-
-            /* Hidden by default */
-            opacity: 0;
-            pointer-events: none;
-            transition: opacity 0.2s ease;
-        }
-
-        &:hover::after,
-        &:focus-visible::after {
-            opacity: 1;
-        }
+    > * {
+        margin: 0;
+        flex-grow: 0;
+        flex-shrink: 1;
     }
 }

@@ -14,7 +14,13 @@ public class GameBO {
      * The number of innings required to apply the mercy rule.
      */
     public static final int MERCY_RULE_INNINGS = 5;
-    public static final int MERCY_DIFFERENCE_MINIMUM = 10;
+    /**
+     * The minimum difference in scores between two teams in a game for the mercy rule to apply.
+     */
+    public static final int MERCY_DIFFERENCE_MINIMUM = 7;
+    /**
+     * The number of innings in a standard-length game.
+     */
     public static final int MINIMUM_INNINGS_STANDARD = 7;
 
     /**
@@ -62,6 +68,13 @@ public class GameBO {
         return "-";
     }
 
+    /**
+     * Get the number of runs scored by the home team in a game.
+     * @param game The game to calculate from
+     * @return The number of runs scored by the home team
+     * @author BML
+     * @since 20261210
+     */
     public static int getHomeRuns(GameRequest game) {
         List<InningRequest> innings = game.innings();
 
@@ -71,6 +84,13 @@ public class GameBO {
                 .sum();
     }
 
+    /**
+     * Get the number of runs scored by the away team in a game.
+     * @param game The game to calculate from
+     * @return The number of runs scored by the away team
+     * @author BML
+     * @since 20261210
+     */
     public static int getAwayRuns(GameRequest game) {
         List<InningRequest> innings = game.innings();
 
@@ -117,8 +137,6 @@ public class GameBO {
      */
     public static ArrayList<Team> selectAllTeamsSortedByPCT() {
         ArrayList<Team> teams = selectAllTeams();
-
-        // TODO Consider likelihood of 3-way ties throwing exceptions.
 
         // Sort the array of teams first by win percentage. If there are any teams with the same PCT, place the team with more wins against the other first. Putting team two first in the comparisons will place the resulting list in descending order.
         teams.sort((teamOne, teamTwo) -> {

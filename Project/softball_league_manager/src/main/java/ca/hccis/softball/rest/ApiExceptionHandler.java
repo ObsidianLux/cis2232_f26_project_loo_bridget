@@ -7,6 +7,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
+// Meant to work with the REST API and handle certain types of exceptions.
 @RestControllerAdvice(assignableTypes = ApiController.class)
 public class ApiExceptionHandler {
     @ExceptionHandler(EntityNotFoundException.class)

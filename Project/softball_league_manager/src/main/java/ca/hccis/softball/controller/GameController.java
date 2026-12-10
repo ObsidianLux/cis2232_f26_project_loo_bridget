@@ -2,7 +2,6 @@ package ca.hccis.softball.controller;
 
 import ca.hccis.softball.model.bo.GameBO;
 import ca.hccis.softball.model.dto.GameRequest;
-import ca.hccis.softball.model.entity.Game;
 import ca.hccis.softball.service.GameService;
 import jakarta.validation.Valid;
 import org.slf4j.Logger;
@@ -12,6 +11,7 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 @Controller
 @RequestMapping("/game")
@@ -110,7 +110,7 @@ public class GameController {
      * @since 20261111
      */
     @RequestMapping("/update/{id}/submit")
-    public String updateSubmit(@PathVariable int id, @Valid @ModelAttribute("game") GameRequest game, BindingResult bindingResult) {
+    public String updateSubmit(RedirectAttributes redirectAttributes, @PathVariable int id, @Valid @ModelAttribute("game") GameRequest game, BindingResult bindingResult) {
         logger.info("Running the GameController updateSubmit() method.");
 
         // Print errors to console for debugging.
@@ -121,6 +121,9 @@ public class GameController {
             service.updateGame(id, game);
 
             logger.info("Updated game with id: {}", id);
+
+            // Add a message to the model to tell the user that their game was updated in the database. Use redirect attributes so that the message isn't lost on redirect.
+            redirectAttributes.addFlashAttribute("successMessage", "%s vs. %s game updated successfully.".formatted(game.homeTeamName(), game.awayTeamName()));
 
             // Return to the index page. Using redirect should get the BaseController's @ModelAttribute method to run automatically.
             return "redirect:/";

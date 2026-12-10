@@ -82,9 +82,10 @@ public class GameService {
     /* DELETE */
 
     @Transactional
-    public void deleteGame(Integer id) {
+    public boolean deleteGame(Integer id) {
         // If the id is null or there is no game with the same id, throw an exception that the @RestControllerAdvice class can catch and handle.
         if (!existsById(id)) throw notFound(id);
         gameRepository.deleteById(id);
+        return true;
     }
 }

@@ -9,8 +9,6 @@ Purpose: Global stylesheet.
 @import url('https://fonts.googleapis.com/css2?family=Quantico:wght@700&display=swap');
 
 :root {
-    --primary-colour: skyblue;
-
     --cloud-blue: #EDF4FA;
     --powder-sky: #CFE3F1;
     --calm-ocean: #8FB6D8;
@@ -34,6 +32,8 @@ Purpose: Global stylesheet.
     --box-shadow-big: 0 10px 25px rgba(0, 0, 0, 0.15);
 }
 
+/*region ELEMENT STYLING*/
+
 * {
     box-sizing: border-box;
     margin: 0;
@@ -42,39 +42,40 @@ Purpose: Global stylesheet.
     font-family: "Arial", sans-serif;
 }
 
-/* Quantico Bold font from Google Fonts */
-.quantico-bold {
-    font-family: "Quantico", sans-serif;
-    font-weight: 700;
-    font-style: normal;
-}
-
 html {
-    min-width: 246px;
-
+    min-width: 246px; /* This value came from the Squash project we started with. */
     width: 100%;
     height: 100%;
 }
 
 body {
+    height: 100vh;
     display: grid;
+
+    /* The body is intended to take up the entire viewport, so one column. */
     grid-template-columns: 1fr;
+
+    /* Three rows: Navbar, main content, footer. */
     grid-template-rows: min-content minmax(0, 1fr) min-content;
 
-    height: 100vh;
+    /* The body will always have the same background colour. */
     background-color: var(--calm-ocean);
 }
 
 /* Container for the main page content */
 main {
+    /* Spacing around the main element and main content will always be the same for consistency. */
     padding: 20px;
     margin: 20px;
-    background-color: var(--calm-ocean);
-    border-radius: 10px;
+
+    /* Min-height is set to 0 so that it defaults to taking up as much space as it needs, not as much as it can. */
     min-height: 0;
+
+    /*background-color: var(--calm-ocean);*/
+    /*border-radius: 10px;*/
 }
 
-/* Footer text */
+/* Footer styling will always be the same across all pages. */
 footer {
     height: min-content;
     width: 100%;
@@ -95,18 +96,58 @@ footer {
     }
 }
 
-/*region FONT STYLING*/
+/*region CLASS STYLING*/
 
-.primary-heading {
+/* Quantico Bold font from Google Fonts */
+.quantico-bold {
     font-family: "Quantico", sans-serif;
     font-weight: 700;
     font-style: normal;
 }
 
-/* For text that goes directly below a header */
+/* Background Colours */
+
+.bg-transparent {
+    background-color: transparent;
+}
+
+.bg-white {
+    background-color: white;
+}
+
+.bg-1 {
+    background-color: var(--cloud-blue);
+}
+
+.bg-2 {
+    background-color: var(--powder-sky);
+}
+
+.bg-3 {
+    background-color: var(--calm-ocean);
+}
+
+.bg-4 {
+    background-color: var(--dusty-denim);
+}
+
+.bg-5 {
+    background-color: var(--midnight-blue);
+}
+
+
+/*region FONT STYLING*/
+
+/* For text that goes directly below a header. */
 .subtitle {
     font-size: small;
     font-style: italic;
+
+    &.flex-row {
+        display: flex;
+        flex-flow: row nowrap;
+        gap: var(--gap-small);
+    }
 }
 
 .font-secondary-colour {
@@ -196,6 +237,8 @@ table {
     justify-content: center;
 
     overflow-y: auto;
+    overflow-x: hidden;
+    scrollbar-gutter: stable;
 }
 
 .card {

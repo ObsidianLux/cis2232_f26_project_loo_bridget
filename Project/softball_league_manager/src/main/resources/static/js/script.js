@@ -44,6 +44,8 @@ function removeInvalid(element) {
 /**
  * Remove the parent element for this dismissal button.
  * @param element The toast element.
+ * @author BML
+ * @since 20261210
  */
 function dismissToast(element) {
     element.parentElement.remove();

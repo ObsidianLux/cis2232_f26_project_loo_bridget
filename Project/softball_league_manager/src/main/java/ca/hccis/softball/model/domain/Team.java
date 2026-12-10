@@ -169,6 +169,13 @@ public class Team {
         return getStadiumRecord("road");
     }
 
+    /**
+     * Get the number of games won and lost by the team at a particular stadium.
+     * @param stadium The stadium to count for
+     * @return The number of games won and the number of games lost
+     * @author BML
+     * @since 20261210
+     */
     private StadiumRecord getStadiumRecord(String stadium) {
         // Get a filtered list of games so that only those where this team was the specified team are included.
         List<GameRequest> stadiumGames = this.getPlayedGames().stream()
@@ -196,9 +203,13 @@ public class Team {
         return this.getHeadToHeadWins().getOrDefault(opponent.getTeamName(), 0);
     }
 
+    /**
+     * Calculate the team's standing based on the number of wins and losses. Also keep track of the opponent for each win to help with tie-breaking when sorting teams by standing.
+     * @author BML
+     * @since 2026-12-10
+     */
     public void calculateStanding() {
         int numberOfWins = 0;
-
         int numberOfLosses = 0;
         
         Map<String, Integer> headToHeadWinsMap = new HashMap<>();

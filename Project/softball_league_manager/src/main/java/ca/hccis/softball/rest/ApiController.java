@@ -35,6 +35,8 @@ public class ApiController {
      * TODO SPRINT 4 - Service to get one.
      * @param id The id of the game to retrieve
      * @return Game DTO
+     * @author BML
+     * @since 20261210
      */
     @Operation(summary = "Get a game", description = "Retrieve a game with the given id.")
     @ApiResponses({
@@ -52,6 +54,8 @@ public class ApiController {
     /**
      * TODO SPRINT 4 - Service to get all
      * @return List of Game DTO
+     * @author BML
+     * @since 20261210
      */
     @Operation(summary = "Get all games", description = "Retrieve all games in the database.")
     @ApiResponses({
@@ -68,6 +72,8 @@ public class ApiController {
     /**
      * TODO SPRINT 4 - Service to delete
      * @param id The id of the game to delete
+     * @author BML
+     * @since 20261210
      */
     @Operation(summary = "Delete a game", description = "Permanently deletes the game with the given id.")
     @ApiResponses({
@@ -88,6 +94,8 @@ public class ApiController {
      * TODO SPRINT 4 - Service to add
      * @param dto DTO with new game data
      * @return New Game DTO
+     * @author BML
+     * @since 20261210
      */
     @Operation(summary = "Add a game", description = "Creates a new game and returns it.")
     @ApiResponses({
@@ -106,6 +114,8 @@ public class ApiController {
      * TODO SPRINT 4 - Service to update
      * @param dto DTO with updated game data
      * @return Updated Game DTO
+     * @author BML
+     * @since 20261210
      */
     @Operation(summary = "Update a game", description = "Update a game with a given id and new data.")
     @ApiResponses({
