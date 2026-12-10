@@ -227,17 +227,15 @@ Purpose: Sprint 2 - Report Functionality. Displays a report to the user about th
                         <div class="metric">
                             <p class="metric-label" th:text="#{common.metric.score}"></p>
 
-                            <!-- Checks whether the home score is greater than the road score. -->
-                            <div class="metric-group" th:with="homeIsGreater=${game.homeRuns() > game.awayRuns()}">
-
-                                <!-- If the home score is greater than the road score, this p element displays the home score. Otherwise, it displays the road score. -->
-                                <p class="metric-value" th:text="${homeIsGreater ? game.homeRuns() : game.awayRuns()}"></p>
+                            <div class="metric-group">
+                                <p class="metric-value" th:unless="${game.forfeited()}" th:text="${game.homeRuns()}"></p>
+                                <p class="metric-value" th:if="${game.forfeited()}" th:text="${game.teamAtFault() == game.homeTeamName() ? '0' : '7'}"></p>
 
                                 <!-- Dividing colon -->
                                 <p class="metric-divider" th:text="#{common.metric.divider.colon}"></p>
 
-                                <!-- Displays the opposite score from that was displayed in the first p element. -->
-                                <p class="metric-value" th:text="${homeIsGreater ? game.awayRuns() : game.homeRuns()}"></p>
+                                <p class="metric-value" th:unless="${game.forfeited()}" th:text="${game.awayRuns()}"></p>
+                                <p class="metric-value" th:if="${game.forfeited()}" th:text="${game.teamAtFault() == game.awayTeamName() ? '0' : '7'}"></p>
                             </div>
                         </div>
                     </div>
